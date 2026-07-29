@@ -1,23 +1,22 @@
-import msql.connector
-from mysql.connector import error
+import mysql.connector
+from mysql.connector import Error
 
 def criar_conexao():
     try:
-        conexao = mqsl.connector.connect(
+        conexao = mysql.connector.connect(
             host="localhost",
             user="root",
-            passoword="",
+            password="",  
             database="condominio_db"
-
         )
         if conexao.is_connected():
             return conexao
 
-    except error as e:
+    except Error as e: 
         print(f"Erro ao conectar ao MySQL: {e}")
         return None
 
-if__name__ == "__main__":
+if __name__ == "__main__":
     test_conexao = criar_conexao()
     if test_conexao:
         print("Conexão com o banco de dados do CondoGuard estabelecida com sucesso!")
